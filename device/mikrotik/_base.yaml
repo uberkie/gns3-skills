@@ -1,0 +1,48 @@
+name: "MikroTik RouterOS"
+description: "MikroTik RouterOS v7 diagnostics"
+device_type: "mikrotik_routeros"
+category: "device"
+
+display_commands:
+  system_info:
+    syntax: "/system resource print"
+
+  interfaces:
+    syntax: "/interface print detail without-paging"
+
+  ip_addresses:
+    syntax: "/ip address print detail without-paging"
+
+  routing_table:
+    syntax: "/ip route print detail without-paging"
+
+  ospf_neighbors:
+    syntax: "/routing ospf neighbor print detail"
+
+  ospf_interfaces:
+    syntax: "/routing ospf interface print detail"
+
+  bgp_sessions:
+    syntax: "/routing bgp session print detail"
+
+  bridge_ports:
+    syntax: "/interface bridge port print detail"
+
+  bridge_hosts:
+    syntax: "/interface bridge host print without-paging"
+
+  ping:
+    syntax: "/ping <destination> count=5"
+
+notes:
+  - "Use native RouterOS v7 syntax."
+  - "Use absolute command paths beginning with /."
+  - "RouterOS does not use Cisco IOS or FRR commands."
+  - "Prefer read-only diagnostic commands."
+
+command_aliases:
+  show_interfaces: "/interface print detail"
+  show_ip_route: "/ip route print detail"
+  show_ip_ospf_neighbor: "/routing ospf neighbor print detail"
+  show_bgp_summary: "/routing bgp session print detail"
+  show_ip_interface_brief: "/ip address print"

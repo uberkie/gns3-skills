@@ -1,0 +1,72 @@
+# Topic file: merged into the mikrotik_routeros device skill
+# under topics.ospf at load time.
+
+device_type: "mikrotik_routeros"
+topic: ospf
+name: "OSPFv2 / OSPFv3 (RouterOS v7)"
+description: >
+  OSPF routing using instances, areas and interface templates.
+  Supports point-to-point links, dynamic routing and ECMP.
+
+display_commands:
+  show_ospf_instances:
+    syntax: "/routing ospf instance print detail"
+    description: "Display OSPF instances and router IDs"
+
+  show_ospf_areas:
+    syntax: "/routing ospf area print detail"
+    description: "Display configured OSPF areas"
+
+  show_ospf_interface_templates:
+    syntax: "/routing ospf interface-template print detail"
+    description: "Display configured OSPF interface templates"
+
+  show_ospf_interfaces:
+    syntax: "/routing ospf interface print detail"
+    description: "Display operational OSPF interfaces"
+
+  show_ospf_neighbors:
+    syntax: "/routing ospf neighbor print detail"
+    description: "Display OSPF neighbours and adjacency states"
+
+  show_ospf_lsa:
+    syntax: "/routing ospf lsa print detail"
+    description: "Display the OSPF link-state database"
+
+  show_ospf_routes:
+    syntax: "/ip route print detail where ospf"
+    description: "Display IPv4 routes learned through OSPF"
+
+notes:
+  - "RouterOS v7 uses interface templates instead of Cisco network statements."
+  - "Each OSPF router must have a unique router ID."
+  - "The backbone area has area-id 0.0.0.0."
+  - "Point-to-point Ethernet links can use /31 addressing."
+  - "Multiple physical paths do not necessarily indicate a routing loop."
+  - "Equal-cost paths can provide ECMP forwarding."
+  - "Default route advertisement depends on instance configuration."
+  - "Use RouterOS v7 syntax, not Cisco IOS or FRR syntax."
+
+troubleshooting:
+  neighbor_missing:
+    - "Check IP addressing and interface operational state."
+    - "Check that an interface template matches the interface."
+    - "Compare area IDs, network types and timers."
+    - "Check authentication settings."
+    - "Verify that firewall policy permits OSPF protocol 89."
+
+  neighbor_stuck_exstart:
+    - "Compare interface MTU values."
+    - "Check for duplicate router IDs."
+    - "Check packet loss on the transit link."
+
+  routes_missing:
+    - "Verify neighbour adjacency state."
+    - "Inspect the link-state database."
+    - "Verify prefix advertisement."
+    - "Check routing filters and route selection."
+
+  unexpected_ecmp:
+    - "Compare the total OSPF costs of available paths."
+    - "Inspect active next hops in the routing table."
+    - "Distinguish intentional redundancy from forwarding loops."
